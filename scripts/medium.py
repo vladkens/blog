@@ -5,7 +5,7 @@ post, so this speaks the web editor's own protocol: the paragraph deltas it send
 for settings.
 
 The login is the owner's own, read from Helium by unjar (https://github.com/vladkens/unjar).
-curl_cffi passes for Chrome, as the Cloudflare in front of Medium wants. Headless Helium draws SVGs,
+curl_cffi passes for that Helium's Chrome version, as the Cloudflare in front of Medium wants. Headless Helium draws SVGs,
 which Medium doesn't take.
 
   uv run python scripts/medium.py <slug>              # create the draft, or update the one it made
@@ -34,6 +34,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 from curl_cffi import CurlMime, requests
+from curl_cffi.requests import BrowserType
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -369,6 +370,24 @@ FIND_TAGS = """query TagsMultiSelectFieldQuery($prefix: String!, $includeNormali
 }"""
 
 
+def browser() -> tuple[str, str]:
+    """curl_cffi's closest Chrome and the User-Agent of the Helium the cookies come from:
+    Cloudflare ties its pass to that browser's version."""
+    fw = next((Path(HELIUM).parents[1] / "Frameworks").glob("*.framework"))
+    major = int((fw / "Versions" / "Current").resolve().name.split(".")[0])
+    ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)"
+    ua += f" Chrome/{major}.0.0.0 Safari/537.36"
+    ver = lambda x: int(re.search(r"\d+", x)[0])
+    targets = [x.value for x in BrowserType if re.fullmatch(r"chrome\d+_macos", x.value)]
+    targets = sorted((x for x in targets if ver(x) <= major), key=ver)
+    return (targets[-1] if targets else "chrome"), ua
+
+
+def challenged(what: str, rep: requests.Response):
+    if rep.headers.get("cf-mitigated") == "challenge":
+        raise RuntimeError(f"{what}: Cloudflare wants a check, open medium.com in Helium and retry")
+
+
 class Medium:
     """The web editor's endpoints, with the owner's login."""
 
@@ -380,11 +399,13 @@ class Medium:
             raise RuntimeError(f"no Medium login in `{' '.join(UNJAR)}`: log in there first")
 
         self.xsrf = jar["xsrf"]  # the editor sends the same in a header
-        self.http = requests.Session(impersonate="chrome", timeout=60)
+        target, ua = browser()
+        self.http = requests.Session(impersonate=target, timeout=60, headers={"User-Agent": ua})
         for x in cookies:
             self.http.cookies.set(x["name"], x["value"], domain=x["domain"], path=x["path"])
 
     def answer(self, path: str, rep: requests.Response) -> dict:
+        challenged(path, rep)
         try:
             rs = json.loads(rep.text.removeprefix(GUARD))
         except json.JSONDecodeError:
@@ -411,6 +432,7 @@ class Medium:
         pld = [{"operationName": op, "variables": variables, "query": query}]
         headers = {"apollographql-client-name": "lite", "graphql-operation": op}
         rep = self.http.post(f"{MEDIUM}/_/graphql", json=pld, headers=headers)
+        challenged(op, rep)
         rs = rep.json()[0]
         if rs.get("errors") or not rs.get("data"):
             raise RuntimeError(
