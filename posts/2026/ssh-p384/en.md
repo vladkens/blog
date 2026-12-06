@@ -3,6 +3,8 @@ title: Changing My SSH Keys for the Second Time This Year
 description: What to change in SSH after the news about weak P-256 and Ed25519, and why I had to replace my Secure Enclave key with a regular passphrase-protected key.
 date: 2026-12-06
 tags: ["macos", "ssh", "security"]
+medium: https://medium.com/p/5905e0272743
+devto: https://dev.to/vladkens/changing-my-ssh-keys-for-the-second-time-this-year-3amn
 ---
 
 ![Two old keys drawn in ink: a small cracked one and a larger new one](keys.webp)
