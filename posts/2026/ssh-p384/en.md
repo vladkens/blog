@@ -5,6 +5,8 @@ date: 2026-12-06
 tags: ["macos", "ssh", "security"]
 ---
 
+![Two old keys drawn in ink: a small cracked one and a larger new one](keys.webp)
+
 Early December brought a pile of cryptography news:
 
 - The NSA [advises](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) moving to post-quantum cryptography urgently and, for now, replacing P-256 and Ed25519 with P-384;
