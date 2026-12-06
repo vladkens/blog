@@ -114,7 +114,7 @@ Host vps
 
 ## Why I left the Secure Enclave
 
-The Secure Enclave itself can do P-384 (the built-in `sc_auth` tool creates such a key). But ssh reaches it through Apple's library `/usr/lib/ssh-keychain.dylib`, which has two modes. In FIDO key mode (the way a YubiKey works with ssh), OpenSSH only knows P-256 and Ed25519. In smart card mode (PKCS#11), the library only hands out RSA, which the Secure Enclave can't do. Apple says so plainly in `man 8 ssh-keychain`.
+The Secure Enclave itself can do P-384 (the built-in `sc_auth` tool creates such a key). But ssh reaches it through Apple's library `/usr/lib/ssh-keychain.dylib`, which has two modes. In FIDO key mode (the way a YubiKey works with ssh), OpenSSH only knows P-256 and Ed25519 (P-384 was [added](https://github.com/openssh/openssh-portable/commit/67e5abf85fb0c6cab8d963e029f97ea3c5417941) on December 5, but it isn't in a release yet). In smart card mode (PKCS#11), the library only hands out RSA, which the Secure Enclave can't do. Apple says so plainly in `man 8 ssh-keychain`.
 
 This can be worked around with a third-party SSH agent that talks to the Secure Enclave itself. The ready-made agent [Secretive](https://github.com/maxgoedjen/secretive) sees keys from `sc_auth`, but signs with them incorrectly for now ([secretive#888](https://github.com/maxgoedjen/secretive/issues/888)). I could also write a similar agent myself (someone on HN [says](https://news.ycombinator.com/item?id=50768688) theirs came out at about 200 lines of Swift), but I don't want to spend time on that.
 
