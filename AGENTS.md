@@ -1,4 +1,4 @@
-# agents.md
+# AGENTS.md
 
 Personal blog vladkens.me: a Flask app frozen to static files for Cloudflare Pages.
 
