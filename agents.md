@@ -18,6 +18,7 @@ Personal blog vladkens.me: a Flask app frozen to static files for Cloudflare Pag
 
 ## Boundaries
 
+- This is a personal blog, so git here is simpler than in the owner's other repos: every change (posts, scripts, styles, this file) goes straight to `main`, with no branch or PR, committed and pushed once `make check` and `make test` pass. A push to `main` deploys the site.
 - Before any answer or text about a post (a translation, a lead, an announcement, a copy on another site), read the post itself and this file first, and check the result against the voice in "Writing a post".
 - Apply each of the owner's rules as written and only where it says: a rule for Russian doesn't reach English, and "avoid" doesn't mean "never". When a rule and your own judgment differ, follow the rule and name the doubt once; don't argue for breaking it.
 - Change a post's text only when asked; `posts/2030/rhythm-fixture/en.md` is the owner's test page for the grid.
