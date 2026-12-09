@@ -4,6 +4,7 @@ order: 2
 tagline: Real-time system monitor for Apple Silicon Macs. No sudo.
 blurb: A terminal monitor for CPU, GPU and ANE power, temperatures and memory on Apple Silicon. It also serves JSON and Prometheus metrics and works as a Rust library.
 language: Rust
+tags: [cli, libs, macos]
 repos:
   GitHub: https://github.com/vladkens/macmon
 links:

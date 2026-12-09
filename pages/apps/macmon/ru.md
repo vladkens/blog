@@ -4,6 +4,7 @@ order: 2
 tagline: Мониторинг Mac на Apple Silicon в реальном времени. Без sudo.
 blurb: Монитор в терминале для мощности CPU, GPU и ANE, температур и памяти на Apple Silicon. Ещё отдаёт метрики в JSON и Prometheus и работает как Rust-библиотека.
 language: Rust
+tags: [cli, libs, macos]
 repos:
   GitHub: https://github.com/vladkens/macmon
 links:

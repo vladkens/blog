@@ -119,10 +119,10 @@ header {
 
 /* one flow with the sign, so a narrow header takes two rows, not a row of its own for the sign */
 nav { display: contents; }
-nav a { color: var(--ink-3); }
+nav a, .meta .app-tags a { color: var(--ink-3); }
 
-/* the section this page is in. A line under the word takes no room, so nothing in the bar moves */
-nav a[aria-current] {
+/* the section this page is in, and the tag the apps page shows. A line under the word takes no room, so nothing moves */
+nav a[aria-current], .meta a[aria-current] {
   color: var(--ink-1);
   text-decoration-line: underline;
 }
@@ -133,7 +133,7 @@ nav p {
   word-spacing: 6px;
 }
 
-nav p a { display: inline-block; }
+nav p a, .app-tags a { display: inline-block; }
 .sign, nav, .meta, footer { font-size: 16px; }
 .meta, footer { color: var(--ink-3); }
 footer { text-align: center; }

@@ -4,6 +4,7 @@ order: 9
 tagline: Превращает любую строку, похожую на URL, в чистый https://-адрес или null.
 blurb: Небольшая TypeScript-библиотека, которая приводит грязные URL и голые домены к одному каноничному виду и вместо исключений возвращает null.
 language: TypeScript
+tags: [libs]
 repos:
   GitHub: https://github.com/vladkens/url-normalize
 links:

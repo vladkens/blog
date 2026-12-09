@@ -4,6 +4,7 @@ order: 11
 tagline: CPU-утилита для вычисления публичных ключей на эллиптической кривой secp256k1.
 blurb: Программа на C для быстрой математики secp256k1 и поиска hash160 на CPU. Сделал её, чтобы разобраться в эллиптических кривых и низкоуровневой оптимизации.
 language: C
+tags: [cli]
 repos:
   GitHub: https://github.com/vladkens/ecloop
 links:

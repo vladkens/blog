@@ -4,6 +4,7 @@ order: 18
 tagline: Keeps your Mac awake from the menu bar.
 blurb: A menu bar app in Rust. Click the cup, pick how long, and the Mac stays awake through a build, a download or a long call. Scripts and agents keep it awake from the command line.
 language: Rust
+tags: [apps, cli, macos]
 repos:
   GitHub: https://github.com/vladkens/awake
 links:

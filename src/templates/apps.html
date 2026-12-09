@@ -2,10 +2,22 @@
 
 {% block h1 %}{{ t.apps }}{% endblock h1 %}
 
+{# the tags filter the list in main.js, in the meta line under the title: without JS they stay hidden and the list whole.
+   /apps/#macos lands on an empty hidden element, so an address with a tag opens the page at its top #}
+{% block aside %}
+  <div class="app-tags" hidden>
+    <p><a href="#">{{ t.all_apps }}</a></p>
+    {% for x in tags %}
+      <p><a href="#{{ x }}">{{ t.app_tags[x] }}</a></p>
+    {% endfor %}
+  </div>
+  {% for x in tags %}<i id="{{ x }}" hidden></i>{% endfor %}
+{% endblock aside %}
+
 {% block article %}
   <ol class="list apps">
     {% for x in apps %}
-      <li>
+      <li data-tags="{{ x.tags | join(' ') }}">
         <a href="{{ x.url }}">
           <span>{{ x.title }}<br /><small>{{ x.tagline }}</small></span>
           <small title="{{ t.stars }}">{{ x.language }} ★ {{ x.stars | grouped(lang) }}</small>

@@ -4,6 +4,7 @@ order: 13
 tagline: API keys in the macOS Keychain instead of .env files.
 blurb: Saves tokens and keys in the Mac's login Keychain, per project folder or for every folder, and runs commands with them as environment variables. No secret sits in a file or your shell history.
 language: Rust
+tags: [cli, macos, ai]
 repos:
   GitHub: https://github.com/vladkens/kc
 links:

@@ -21,6 +21,7 @@ from flask import (
 from werkzeug.security import safe_join
 
 from content import (
+    APP_TAGS,
     APPS_DIR,
     PAGES_DIR,
     POSTS_DIR,
@@ -106,6 +107,15 @@ STRINGS = {
         "word_forms": ("word", "words", "words"),
         "blog_posts": "Blog posts",
         "stars": "GitHub stars",
+        "all_apps": "all",
+        "app_tags": {
+            "macos": "macOS",
+            "ai": "AI",
+            "apps": "desktop apps",
+            "cli": "CLI",
+            "libs": "libraries",
+            "web": "web services",
+        },
         "descr": "Practical software engineering",
         "minutes": "{} min read",
         "reading_time": "Reading time",
@@ -133,6 +143,15 @@ STRINGS = {
         "word_forms": ("слово", "слова", "слов"),
         "blog_posts": "Посты в блоге",
         "stars": "Звёзды на GitHub",
+        "all_apps": "все",
+        "app_tags": {
+            "macos": "macOS",
+            "ai": "AI",
+            "apps": "приложения",
+            "cli": "CLI",
+            "libs": "библиотеки",
+            "web": "сервисы",
+        },
         "descr": "Практическая программная инженерия",
         "minutes": "{} мин чтения",
         "reading_time": "Время чтения",
@@ -409,6 +428,7 @@ def apps_page(lang: str) -> str:
         descr=", ".join(x.title for x in apps),
         section="apps",
         apps=apps,
+        tags=[x for x in APP_TAGS if any(x in y.tags for y in apps)],
     )
 
 

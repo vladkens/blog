@@ -4,6 +4,7 @@ order: 17
 tagline: A small, fast desktop UI toolkit for Rust that draws everything itself.
 blurb: Draws every widget on the CPU over a thin native layer for the window, input and text, with one look on macOS, Windows and Linux. A settings window, a tray app or a HUD takes a few hundred lines.
 language: Rust
+tags: [libs]
 repos:
   GitHub: https://github.com/vladkens/nimbo
 links:

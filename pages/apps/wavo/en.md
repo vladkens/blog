@@ -4,6 +4,7 @@ order: 1
 tagline: Local speech-to-text. Hold a hotkey and speak, or transcribe a file from the terminal.
 blurb: Offline dictation for macOS, Windows and Linux, plus a CLI and a Rust library for recordings of any length. Speech is recognized on your own computer.
 language: Rust
+tags: [apps, cli, libs, ai]
 repos:
   App: https://github.com/vladkens/wavo-app
   CLI and library: https://github.com/vladkens/wavo

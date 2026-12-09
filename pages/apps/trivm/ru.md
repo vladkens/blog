@@ -4,6 +4,7 @@ order: 14
 tagline: Виртуалки с macOS, Linux и Windows на одном маке, чтобы coding-агент тестировал десктопные приложения.
 blurb: Запускает macOS, Linux и Windows 11 в виртуальных машинах на маке с Apple silicon, чтобы coding-агент из терминала ставил туда твоё приложение, нажимал кнопки по названию, печатал и делал скриншоты.
 language: Rust
+tags: [cli, macos, ai]
 repos:
   GitHub: https://github.com/vladkens/trivm
 links:

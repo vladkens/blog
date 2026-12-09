@@ -4,6 +4,7 @@ order: 11
 tagline: CPU tool for computing public keys on the secp256k1 elliptic curve.
 blurb: A C program for fast secp256k1 math and hash160 search on the CPU. I built it to learn elliptic curves and low-level optimization.
 language: C
+tags: [cli]
 repos:
   GitHub: https://github.com/vladkens/ecloop
 links:

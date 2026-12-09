@@ -4,6 +4,7 @@ order: 3
 tagline: Python library and CLI for X/Twitter Search and GraphQL endpoints.
 blurb: An async Python library and CLI for X/Twitter data. It runs on your own account pool and switches accounts when an endpoint hits its rate limit.
 language: Python
+tags: [cli, libs]
 repos:
   GitHub: https://github.com/vladkens/twscrape
 links:

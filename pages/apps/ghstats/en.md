@@ -4,6 +4,7 @@ order: 4
 tagline: Self-hosted GitHub traffic analytics with long-term history.
 blurb: GitHub keeps repository traffic for 14 days. ghstats pulls it every hour and keeps your own history in SQLite.
 language: Rust
+tags: [web]
 repos:
   GitHub: https://github.com/vladkens/ghstats
 ---

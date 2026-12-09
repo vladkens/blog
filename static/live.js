@@ -72,6 +72,9 @@
     const toc = document.querySelector(".toc");
     if (toc) initToc(toc);
 
+    const appTags = document.querySelector(".app-tags");
+    if (appTags) initAppTags(appTags);
+
     scrollTo({ top: y, behavior: "instant" });
   };
 

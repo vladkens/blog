@@ -4,6 +4,7 @@ order: 5
 tagline: A typed TypeScript client from your OpenAPI spec, in one file.
 blurb: Turns an OpenAPI or Swagger spec into a single typed `api-client.ts` on native fetch. Pure Node.js, supports OpenAPI 2.0, 3.0 and 3.1.
 language: TypeScript
+tags: [cli, libs]
 repos:
   GitHub: https://github.com/vladkens/apigen-ts
 links:

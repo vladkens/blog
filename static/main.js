@@ -278,6 +278,55 @@ const initComments = (box) => {
 const comments = document.querySelector(".comments");
 if (comments) initComments(comments);
 
+// MARK: app tags
+// The apps page's tags, in the meta line under the title, filter its list by the tags each app carries. The address keeps
+// the tag, as /apps/#macos, set in place so a click doesn't scroll, and a link opens the list filtered. The list is rebuilt
+// from the matches rather than hiding the rest, so the gap between items stays one row. A click with a modifier is left to
+// the browser, for a new tab. Without JS the tags stay hidden and the list whole. A second call, from the dev server's swap
+// of the article, drops the first one's listeners.
+let appTagsListeners;
+
+const initAppTags = (tags) => {
+  appTagsListeners?.abort();
+  appTagsListeners = new AbortController();
+  const { signal } = appTagsListeners;
+
+  const list = document.querySelector(".apps");
+  const items = [...list.children];
+  const links = [...tags.querySelectorAll("a")];
+
+  const show = () => {
+    const tag = links.some((x) => x.hash === location.hash) ? location.hash : "";
+
+    for (const x of links) {
+      if (x.hash === tag) x.setAttribute("aria-current", "true");
+      else x.removeAttribute("aria-current");
+    }
+    list.replaceChildren(
+      ...items.filter((x) => !tag || x.dataset.tags.split(" ").includes(tag.slice(1))),
+    );
+  };
+
+  tags.addEventListener(
+    "click",
+    (e) => {
+      const link = e.target.closest("a");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.replaceState(null, "", link.hash || location.pathname);
+      show();
+    },
+    { signal },
+  );
+
+  tags.hidden = false;
+  addEventListener("hashchange", show, { signal });
+  show();
+};
+
+const appTags = document.querySelector(".app-tags");
+if (appTags) initAppTags(appTags);
+
 // MARK: toc
 // The section at the reading line is current and those above it are read. --at is how far the reader is, in entries: the
 // intro inks the half row down to the first notch, each section the row from its notch to the next, and the last one down

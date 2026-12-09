@@ -40,6 +40,7 @@ APPS_DIR = PAGES_DIR / "apps"
 STATIC_DIR = ROOT / "static"
 ASSETS_DIR = ROOT / "assets"
 PROJECTS = PAGES_DIR / "projects.json"
+APP_TAGS = ("apps", "cli", "libs", "web", "macos", "ai")  # what the apps page filters by, in its order
 
 # fence language -> Pygments lexer
 LEXERS = {"jsonc": "json5"}
@@ -221,6 +222,7 @@ class App(Doc):
     blurb: str
     language: str
     repos: dict[str, str]  # label -> GitHub URL, the main one first
+    tags: list[str]  # from APP_TAGS: every form it comes in, the system it's only for, AI
     links: dict[str, str] = field(default_factory=dict)  # label -> URL
     posts: list[str] = field(default_factory=list)  # slugs of the posts about it
     stars: int = 0  # from projects.json, all its repos together
@@ -314,7 +316,7 @@ def read_apps() -> Apps:
     """Sorted by `order`. Stars that can't be known stop the build, as image sizes do."""
 
     def shared(x: App) -> tuple:
-        return x.order, x.language, list(x.repos.values())
+        return x.order, x.tags, x.language, list(x.repos.values())
 
     apps = read_docs(App, sorted(APPS_DIR.glob("*/*.md")), "apps/")
     stars = {x["name"]: x["stars"] for x in json.loads(PROJECTS.read_text(encoding="utf-8"))}
@@ -326,11 +328,14 @@ def read_apps() -> Apps:
             raise ValueError(f"{x.path}: {missing} not in {PROJECTS.name}, run `make update`")
 
         x.stars = sum(stars[name] for name in names)
+        unknown = [tag for tag in x.tags if tag not in APP_TAGS]
+        if not x.tags or unknown:
+            raise ValueError(f"{x.path}: `tags` are {x.tags}, each one of {', '.join(APP_TAGS)}")
 
         # the languages share these, and the stars come from them
         en = apps[x.slug, "en"]
         if shared(x) != shared(en):
-            raise ValueError(f"{x.path}: order, language or repos differ from {en.path}")
+            raise ValueError(f"{x.path}: order, tags, language or repos differ from {en.path}")
 
     return dict(sorted(apps.items(), key=lambda kv: kv[1].order))
 

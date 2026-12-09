@@ -4,6 +4,7 @@ order: 14
 tagline: macOS, Linux and Windows VMs on one Mac, for coding agents that test desktop apps.
 blurb: Runs macOS, Linux and Windows 11 in VMs on an Apple silicon Mac, so a coding agent can install your app, click its buttons by name, type and take screenshots from the terminal.
 language: Rust
+tags: [cli, macos, ai]
 repos:
   GitHub: https://github.com/vladkens/trivm
 links:

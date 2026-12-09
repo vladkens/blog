@@ -4,6 +4,7 @@ order: 1
 tagline: Локальный speech-to-text. Зажал hotkey и говоришь, или расшифровываешь файл в терминале.
 blurb: Офлайн-диктовка для macOS, Windows и Linux, а ещё CLI и Rust-библиотека для записей любой длины. Речь распознаётся прямо на твоём компьютере.
 language: Rust
+tags: [apps, cli, libs, ai]
 repos:
   Приложение: https://github.com/vladkens/wavo-app
   CLI и библиотека: https://github.com/vladkens/wavo

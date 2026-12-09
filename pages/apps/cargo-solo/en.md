@@ -4,6 +4,7 @@ order: 15
 tagline: Cross-compile Rust with clang, without Zig or Docker.
 blurb: A cargo subcommand that builds a Rust project, C and C++ dependencies included, for Linux, Windows and macOS from any of them. It fetches only the target's libc, a few MB per target.
 language: Rust
+tags: [cli]
 repos:
   GitHub: https://github.com/vladkens/cargo-solo
 links:

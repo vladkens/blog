@@ -4,6 +4,7 @@ order: 12
 tagline: Docker on an Apple silicon Mac, up in about a second from the terminal.
 blurb: A free, open alternative to Docker Desktop, OrbStack and Colima. One Rust binary runs a small Linux VM for Docker, with fast shared folders and light when idle.
 language: Rust
+tags: [cli, macos]
 repos:
   GitHub: https://github.com/vladkens/lodka
 links:

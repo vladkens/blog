@@ -4,6 +4,7 @@ order: 6
 tagline: SVG-бейджи по URL, на готовом сервисе или у себя.
 blurb: Бейджи для README и документации, которые собираются из URL. Свой текст и цвета или живые данные из npm, PyPI, GitHub и ещё 20+ платформ.
 language: Rust
+tags: [web, libs]
 repos:
   GitHub: https://github.com/vladkens/badges
 links:

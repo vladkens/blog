@@ -4,6 +4,7 @@ order: 4
 tagline: Self-hosted аналитика трафика GitHub с длинной историей.
 blurb: GitHub хранит трафик репозитория 14 дней. ghstats забирает его каждый час и копит твою собственную историю в SQLite.
 language: Rust
+tags: [web]
 repos:
   GitHub: https://github.com/vladkens/ghstats
 ---

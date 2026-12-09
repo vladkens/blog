@@ -4,6 +4,7 @@ order: 6
 tagline: SVG badges from a URL, hosted or self-hosted.
 blurb: Badges for READMEs and docs, built from a URL. Use your own text and colors, or live data from npm, PyPI, GitHub and 20+ other platforms.
 language: Rust
+tags: [web, libs]
 repos:
   GitHub: https://github.com/vladkens/badges
 links:

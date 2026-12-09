@@ -4,6 +4,7 @@ order: 9
 tagline: Turn any URL-like string into a clean https:// URL, or null.
 blurb: A small TypeScript library that turns messy URLs and bare domains into one canonical form, and returns null instead of throwing.
 language: TypeScript
+tags: [libs]
 repos:
   GitHub: https://github.com/vladkens/url-normalize
 links:

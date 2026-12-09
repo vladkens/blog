@@ -4,6 +4,7 @@ order: 7
 tagline: Куда уходят время и токены на AI-кодинг, по проектам.
 blurb: Читает локальную историю Claude Code, Codex, pi и fx и показывает время, токены и примерную стоимость по API для каждого проекта. Без настройки, история не покидает твою машину.
 language: Rust
+tags: [cli, ai]
 repos:
   GitHub: https://github.com/vladkens/cctrail
 links:

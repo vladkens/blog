@@ -4,6 +4,7 @@ order: 8
 tagline: Your browser's cookies, ready for curl, yt-dlp and scripts.
 blurb: Reads the cookies of a local browser profile and exports them as a cookies.txt file, JSON or a Cookie header. A CLI and a Rust library.
 language: Rust
+tags: [cli, libs]
 repos:
   GitHub: https://github.com/vladkens/unjar
 links:

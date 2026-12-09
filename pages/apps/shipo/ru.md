@@ -4,6 +4,7 @@ order: 16
 tagline: Релизы и обновления десктопных приложений на Rust, все установщики с одной машины.
 blurb: Команда shipo собирает из бинарников приложения подписанный DMG, установщик для Windows, AppImage и .deb на Linux, маке или Windows. Крейт shipo внутри приложения обновляет его на месте по подписанному фиду.
 language: Rust
+tags: [cli, libs]
 repos:
   GitHub: https://github.com/vladkens/shipo
 links:

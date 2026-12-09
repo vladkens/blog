@@ -4,6 +4,7 @@ order: 7
 tagline: Where your AI coding time and tokens go, per project.
 blurb: Reads the local history of Claude Code, Codex, pi and fx and shows time, tokens and estimated API cost per project. No setup, and the history never leaves your machine.
 language: Rust
+tags: [cli, ai]
 repos:
   GitHub: https://github.com/vladkens/cctrail
 links:

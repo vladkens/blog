@@ -4,6 +4,7 @@ order: 12
 tagline: Docker на маке с Apple silicon, запускается из терминала примерно за секунду.
 blurb: Свободная замена Docker Desktop, OrbStack и Colima. Один бинарник на Rust запускает маленькую Linux-VM для Docker, с быстрыми общими папками и лёгкую в простое.
 language: Rust
+tags: [cli, macos]
 repos:
   GitHub: https://github.com/vladkens/lodka
 links:

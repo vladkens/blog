@@ -4,6 +4,7 @@ order: 16
 tagline: Releases and updates for Rust desktop apps, every installer from one machine.
 blurb: The shipo command packs an app's binaries into a signed DMG, a Windows setup, an AppImage and a .deb on Linux, a Mac or Windows. The shipo crate inside the app updates it in place from a signed feed.
 language: Rust
+tags: [cli, libs]
 repos:
   GitHub: https://github.com/vladkens/shipo
 links:

@@ -4,6 +4,7 @@ order: 13
 tagline: API-ключи в Keychain macOS вместо файлов .env.
 blurb: Хранит токены и ключи в Keychain мака, для папки проекта или для всех папок, и запускает команды с ними в переменных окружения. Секреты не лежат в файлах и не попадают в историю shell.
 language: Rust
+tags: [cli, macos, ai]
 repos:
   GitHub: https://github.com/vladkens/kc
 links:

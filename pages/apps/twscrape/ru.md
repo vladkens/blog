@@ -4,6 +4,7 @@ order: 3
 tagline: Python-библиотека и CLI для Search и GraphQL endpoints X/Twitter.
 blurb: Асинхронная Python-библиотека и CLI для данных из X/Twitter. Работает на твоём пуле аккаунтов и переключает их, когда endpoint упирается в rate limit.
 language: Python
+tags: [cli, libs]
 repos:
   GitHub: https://github.com/vladkens/twscrape
 links:

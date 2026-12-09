@@ -4,6 +4,7 @@ order: 15
 tagline: Кросс-компиляция Rust через clang, без Zig и Docker.
 blurb: Подкоманда cargo, которая собирает проект на Rust вместе с зависимостями на C и C++ под Linux, Windows и macOS с любой из этих систем. Она скачивает только libc целевой платформы, несколько мегабайт на таргет.
 language: Rust
+tags: [cli]
 repos:
   GitHub: https://github.com/vladkens/cargo-solo
 links:

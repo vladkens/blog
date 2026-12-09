@@ -4,6 +4,7 @@ order: 17
 tagline: Маленький и быстрый UI-тулкит для десктопа на Rust, который всё рисует сам.
 blurb: Рисует каждый виджет на CPU поверх тонкого нативного слоя для окна, ввода и текста и выглядит одинаково на macOS, Windows и Linux. Окно настроек, приложение в трее или HUD занимают несколько сотен строк.
 language: Rust
+tags: [libs]
 repos:
   GitHub: https://github.com/vladkens/nimbo
 links:
