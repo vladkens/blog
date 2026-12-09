@@ -1,50 +1,78 @@
 [
   {
     "name": "vladkens/twscrape",
-    "stars": 2964
+    "stars": 3045
   },
   {
     "name": "vladkens/macmon",
-    "stars": 2113
+    "stars": 2216
   },
   {
     "name": "vladkens/ghstats",
-    "stars": 200
+    "stars": 213
   },
   {
     "name": "vladkens/ecloop",
-    "stars": 67
+    "stars": 66
   },
   {
     "name": "vladkens/apigen-ts",
     "stars": 55
   },
   {
+    "name": "vladkens/wavo",
+    "stars": 54
+  },
+  {
     "name": "vladkens/badges",
     "stars": 52
   },
   {
-    "name": "vladkens/wavo",
-    "stars": 29
-  },
-  {
     "name": "vladkens/wavo-app",
-    "stars": 18
+    "stars": 47
   },
   {
     "name": "vladkens/url-normalize",
-    "stars": 12
+    "stars": 13
   },
   {
     "name": "vladkens/cctrail",
+    "stars": 12
+  },
+  {
+    "name": "vladkens/unjar",
     "stars": 11
+  },
+  {
+    "name": "vladkens/nimbo",
+    "stars": 9
   },
   {
     "name": "vladkens/timewiz",
     "stars": 9
   },
   {
-    "name": "vladkens/unjar",
-    "stars": 8
+    "name": "vladkens/shipo",
+    "stars": 4
+  },
+  {
+    "name": "vladkens/lodka",
+    "stars": 3
+  },
+  {
+    "name": "vladkens/awake",
+    "stars": 2
+  },
+  {
+    "name": "vladkens/cargo-solo",
+    "stars": 1
+  },
+  {
+    "name": "vladkens/kc",
+    "stars": 1
+  },
+  {
+    "name": "vladkens/trivm",
+    "stars": 1
   }
 ]
